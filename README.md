@@ -1,6 +1,6 @@
 # AVideo-React-Sample 🎬⚛️
 
-**AVideo-React-Sample** is a modern, production-style **React frontend** for [AVideo](https://github.com/WWBN/AVideo), the open-source video platform. It's built as a reference implementation showing how to build a fully custom UI on top of AVideo's REST API — from video browsing and playback to authentication, favorites, and playlists — using a current, real-world frontend stack (React 19, Vite, Tailwind CSS 4).
+**AVideo-React-Sample** is a **React reference frontend** for [AVideo](https://github.com/WWBN/AVideo), the open-source video platform. It's built as a reference implementation showing how to build a fully custom UI on top of AVideo's REST API — from video browsing and playback to authentication, favorites, and playlists — using a current, real-world frontend stack (React 19, Vite, Tailwind CSS 4).
 
 👉 **Live Demo:** [https://react.tutorials.avideo.com/](https://react.tutorials.avideo.com/)
 
@@ -96,6 +96,18 @@ npm run preview   # optional: preview the production build locally
 
 ---
 
+## Validation
+
+From the project root, run:
+
+```sh
+npm ci
+npm run lint
+npm run build
+```
+
+These checks validate linting and the production build. This repository does not currently include an automated end-to-end test suite; verify authentication, playback and playlists against your AVideo instance.
+
 ## 🔌 API Integration
 This project talks directly to the **AVideo REST API** — see `src/config/api.jsx` for the full set of calls (video listing/search, categories, auth, favorites, likes/dislikes, comments, and the Playlist/"Programs" endpoints).
 
@@ -141,4 +153,3 @@ This project is **open-source** and follows the **MIT License**.
 Contributions are welcome! Feel free to submit pull requests or open issues.
 
 👨‍💻 **Developed by:** [Daniel Neto](https://github.com/DanielnetoDotCom)
-```
