@@ -8,7 +8,7 @@
 ![Vite 6](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-A modern, production-style **React frontend** for [AVideo](https://github.com/WWBN/AVideo), the open-source video platform. It is a reference implementation of a fully custom UI built on top of AVideo's REST API, covering video browsing and playback, authentication, favorites and playlists, using a current frontend stack (React 19, Vite, Tailwind CSS 4).
+A **React reference frontend** for [AVideo](https://github.com/WWBN/AVideo), the open-source video platform. It shows how to build a fully custom UI on top of AVideo's REST API, covering video browsing and playback, authentication, favorites and playlists, using a current frontend stack (React 19, Vite, Tailwind CSS 4).
 
 **Live demo:** [react.tutorials.avideo.com](https://react.tutorials.avideo.com/)
 
@@ -80,6 +80,18 @@ If `VITE_BASE_URL` is not set, the app falls back to the public demo backend `ht
 | `npm run build`   | Create a production build in `dist/`          |
 | `npm run preview` | Serve the production build locally            |
 | `npm run lint`    | Run ESLint                                    |
+
+### Validation
+
+From the project root, run:
+
+```sh
+npm ci
+npm run lint
+npm run build
+```
+
+These checks validate linting and the production build, and are the same ones CI runs on every change. The repository does not currently include an automated end-to-end test suite; verify authentication, playback and playlists against your AVideo instance.
 
 ## Project structure
 
