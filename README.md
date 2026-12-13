@@ -1,144 +1,161 @@
-# AVideo-React-Sample 🎬⚛️
+# AVideo React Sample
 
-**AVideo-React-Sample** is a modern, production-style **React frontend** for [AVideo](https://github.com/WWBN/AVideo), the open-source video platform. It's built as a reference implementation showing how to build a fully custom UI on top of AVideo's REST API — from video browsing and playback to authentication, favorites, and playlists — using a current, real-world frontend stack (React 19, Vite, Tailwind CSS 4).
+[![CI](https://github.com/WWBN/AVideo-React-Sample/actions/workflows/ci.yml/badge.svg)](https://github.com/WWBN/AVideo-React-Sample/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/WWBN/AVideo-React-Sample/actions/workflows/codeql.yml/badge.svg)](https://github.com/WWBN/AVideo-React-Sample/actions/workflows/codeql.yml)
+[![Dependabot](https://img.shields.io/badge/dependabot-enabled-025E8C?logo=dependabot)](.github/dependabot.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![Vite 6](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-👉 **Live Demo:** [https://react.tutorials.avideo.com/](https://react.tutorials.avideo.com/)
+A modern, production-style **React frontend** for [AVideo](https://github.com/WWBN/AVideo), the open-source video platform. It is a reference implementation of a fully custom UI built on top of AVideo's REST API, covering video browsing and playback, authentication, favorites and playlists, using a current frontend stack (React 19, Vite, Tailwind CSS 4).
 
-<img width="850" height="421" alt="chrome-capture-2026-08-18 (1)" src="https://github.com/user-attachments/assets/b15bc86a-61e3-4eb5-882d-56c02e82c03d" />
+**Live demo:** [react.tutorials.avideo.com](https://react.tutorials.avideo.com/)
 
-## 🌟 Features
+<img width="850" height="421" alt="AVideo React Sample home screen" src="https://github.com/user-attachments/assets/b15bc86a-61e3-4eb5-882d-56c02e82c03d" />
 
-**Browsing & Playback**
-- Category-based video browsing with an animated, scrollable pill filter bar
-- Full-text video search (top bar), mutually exclusive with category filtering, with its own empty/error state
-- Netflix-style hero banner spotlighting a featured video
-- "Continue Watching" shelf, derived from each video's real watch-progress data (logged-in users only)
-- Trending/Popular/Live/Suggested sections render as horizontal scrolling carousels; other sections use a responsive grid
+## Features
+
+### Browsing and playback
+- Category-based browsing with an animated, scrollable pill filter bar
+- Full-text video search in the top bar, mutually exclusive with category filtering, with its own empty and error states
+- Hero banner spotlighting a featured video
+- "Continue Watching" shelf derived from each video's real watch-progress data (logged-in users only)
+- Trending, Popular, Live and Suggested sections as horizontal carousels; other sections as a responsive grid
 - Live badge and watch-progress bar overlaid on video cards
-- Responsive video grid with skeleton loading states, scroll-reveal animations, and `prefers-reduced-motion` support
-- Click the logo at any time to return to the home feed, clearing any active search or category filter
-- Custom video player overlay (fullscreen, mini/PiP mode, close button) built around AVideo's embeddable player, with embed parameters tuned to hide AVideo's own branding/info/close UI so it behaves like a native player inside the app
-- Video detail stats: views, duration, tags, category
+- Skeleton loading states, scroll-reveal animations and `prefers-reduced-motion` support
+- Custom player overlay (fullscreen, mini/PiP mode) built around AVideo's embeddable player, with embed parameters tuned so it behaves like a native player inside the app
+- Video details: views, duration, tags and category
 
-**User Interaction**
-- Email/password authentication (login, sign up with CAPTCHA) against the AVideo API
-- Like / Dislike voting
-- Favorites (add/remove, persisted per-user)
-- **Playlists** — create/delete playlists, add or remove videos from them, browse a playlist's contents, and play it back-to-back with Next/Previous queue navigation
+### User interaction
+- Email/password authentication (login, sign-up with CAPTCHA) against the AVideo API
+- Like/dislike voting
+- Favorites, persisted per user
+- Playlists: create and delete playlists, add or remove videos, browse a playlist and play it back-to-back with next/previous queue navigation
 - Threaded comments per video
 - Dark mode with persisted preference
 
-**Engineering**
-- Toast notifications (success/error) for all async actions instead of `alert()`
+### Engineering
+- Toast notifications for every async action instead of `alert()`
 - Accessible, tooltip-driven icon buttons (Radix UI)
-- Dev-server proxy to the AVideo backend to avoid CORS issues locally (see `vite.config.js`)
-- Sanitized rendering of backend-provided rich text/HTML (DOMPurify) to prevent XSS
+- Dev-server proxy to the AVideo backend to avoid CORS issues locally (see [`vite.config.js`](vite.config.js))
+- Sanitized rendering of backend-provided HTML with DOMPurify to prevent XSS
+- Automated CI/CD: linting, builds, security audits, CodeQL analysis and Dependabot updates (see [Quality and security](#quality-and-security))
 
----
+## Getting started
 
-## 📌 Getting Started
+### Prerequisites
+- Node.js 22 or newer
+- npm
 
-### 1️⃣ **Clone the Repository**
+### Installation
+
 ```sh
 git clone https://github.com/WWBN/AVideo-React-Sample.git
 cd AVideo-React-Sample
-```
-
-### 2️⃣ **Install Dependencies**
-```sh
 npm install
 ```
 
-### 3️⃣ **Configure Your AVideo Instance URL**
-To point the app at your own AVideo instance, create a `.env` file in the project root:
+### Configuration
+
+Create a `.env` file from the example and point it at your AVideo instance (`.env` is git-ignored, so each deployment keeps its own):
 
 ```sh
-touch .env
+cp .env.example .env
 ```
 
-Then add the following line, replacing it with **your AVideo URL**:
-
-```
+```ini
 VITE_BASE_URL=https://your-avideo-instance.com/
 ```
 
-> In development, API calls are routed through the Vite dev server proxy (configured in `vite.config.js`) so the browser only ever talks to `localhost`, avoiding CORS issues with the AVideo backend. In production builds, `VITE_BASE_URL` is used directly.
+If `VITE_BASE_URL` is not set, the app falls back to the public demo backend `https://tutorials.avideo.com/`.
 
----
+> In development, API calls go through the Vite dev-server proxy, so the browser only talks to `localhost` and avoids CORS issues with the AVideo backend. Production builds call `VITE_BASE_URL` directly.
 
-### 4️⃣ **Run the Development Server**
-```sh
-npm run dev
+### Scripts
+
+| Command           | Description                                   |
+| ----------------- | --------------------------------------------- |
+| `npm run dev`     | Start the dev server at http://localhost:5173 |
+| `npm run build`   | Create a production build in `dist/`          |
+| `npm run preview` | Serve the production build locally            |
+| `npm run lint`    | Run ESLint                                    |
+
+## Project structure
+
 ```
-Your React-based AVideo frontend will now be available at:
-👉 **`http://localhost:5173`**
-
-### 5️⃣ **Build for Production**
-```sh
-npm run build
-npm run preview   # optional: preview the production build locally
+src/
+├── components/
+│   ├── Auth/        # Login and sign-up pages
+│   ├── Playlist/    # Playlist management and playback queue
+│   ├── UI/          # Reusable UI: top bar, search, tooltips, buttons, badges
+│   ├── User/        # User info
+│   └── Video/       # Player, gallery, cards, hero banner, comments, stats
+├── config/
+│   ├── api.jsx      # All AVideo REST API calls
+│   └── config.jsx   # Base URL and shared constants
+├── styles/          # Tailwind entry point
+├── utils/           # Helpers (e.g. relative time formatting)
+├── App.jsx
+└── main.jsx
 ```
 
----
+## Tech stack
 
-## 🛠 Tech Stack
-- **React 19** ⚛️ — UI framework
-- **Vite 6** ⚡ — dev server & build tool (`@vitejs/plugin-react-swc`)
-- **Tailwind CSS 4** 🎨 — utility-first styling, including full dark mode support
-- **Framer Motion** 🎞️ — animated category pills, scroll-reveal, hero banner transitions
-- **Radix UI** (`react-tooltip`, `react-popover`, `react-aspect-ratio`) — accessible, unstyled primitives for tooltips, the playlist dropdown, and thumbnail sizing
-- **react-hot-toast** 🔔 — non-blocking success/error notifications
-- **react-icons** — icon set (Font Awesome)
-- **DOMPurify** 🛡️ — sanitizes rich-text HTML returned by the AVideo API before rendering
-- **ESLint 10** (flat config, `eslint-plugin-react-hooks`) — linting, including strict Rules of Hooks enforcement
-- **Fetch API** 📡 — all AVideo API requests (see `src/config/api.jsx`)
-- **LocalStorage** 💾 — stores the authenticated user's session token
+| Area          | Choice                                                                     |
+| ------------- | -------------------------------------------------------------------------- |
+| UI framework  | React 19                                                                   |
+| Build tool    | Vite 6 with `@vitejs/plugin-react-swc`                                     |
+| Styling       | Tailwind CSS 4, including dark mode                                        |
+| Animation     | Framer Motion (category pills, scroll reveal, hero transitions)           |
+| UI primitives | Radix UI (`react-tooltip`, `react-popover`, `react-aspect-ratio`)          |
+| Notifications | react-hot-toast                                                            |
+| Icons         | react-icons (Font Awesome)                                                 |
+| Security      | DOMPurify for sanitizing HTML returned by the API                          |
+| Linting       | ESLint 10 (flat config) with `eslint-plugin-react-hooks`                   |
+| Data          | Fetch API against the AVideo REST API; session token stored in LocalStorage |
 
----
+## API integration
 
-## 🔌 API Integration
-This project talks directly to the **AVideo REST API** — see `src/config/api.jsx` for the full set of calls (video listing/search, categories, auth, favorites, likes/dislikes, comments, and the Playlist/"Programs" endpoints).
+The app talks directly to the **AVideo REST API**. See [`src/config/api.jsx`](src/config/api.jsx) for every call: video listing and search, categories, authentication, favorites, likes/dislikes, comments, and the Playlist ("Programs") endpoints.
 
-### Example API Call (Login)
 ```js
 const response = await fetch(`${BASE_URL}get.json.php?APIName=signIn`, {
-    method: "POST",
-    body: JSON.stringify({ user: "admin", pass: "1234" }),
-    headers: { "Content-Type": "application/json" },
+  method: "POST",
+  body: JSON.stringify({ user: "admin", pass: "1234" }),
+  headers: { "Content-Type": "application/json" },
 });
 const data = await response.json();
 ```
 
-> **💡 Note:** `BASE_URL` (from `src/config/config.jsx`) resolves to the dev-server proxy path while running locally, and to `import.meta.env.VITE_BASE_URL` in production builds.
+`BASE_URL` (from [`src/config/config.jsx`](src/config/config.jsx)) resolves to the dev-server proxy path when running locally and to `VITE_BASE_URL` in production builds.
+
+AVideo exposes many more endpoints (user management, live streaming, monetization, analytics) that can be added on top of this sample:
+
+- [AVideo API reference](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-API)
+- [Video embed URL parameters](https://github.com/WWBN/AVideo/wiki/Video-Embed-URL-for-AVideo)
+
+## Quality and security
+
+Every push and pull request runs through GitHub Actions:
+
+| Workflow | What it does |
+| -------- | ------------ |
+| [CI](.github/workflows/ci.yml) | Installs with `npm ci`, lints and builds on Node 22 and 24, runs `npm audit` (fails on high/critical issues) and, on pull requests, a dependency review that blocks newly introduced vulnerable packages |
+| [CodeQL](.github/workflows/codeql.yml) | Static security analysis of the JavaScript code on every change and weekly |
+| [Dependabot](.github/dependabot.yml) | Weekly grouped updates for npm packages and GitHub Actions, plus immediate security-fix PRs |
+| [Dependabot auto-merge](.github/workflows/dependabot-auto-merge.yml) | Merges patch, minor and security updates automatically once CI passes; major upgrades wait for manual review |
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+Contributions are welcome. Open an issue to discuss larger changes, or submit a pull request. CI must pass before merging.
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ---
 
-## 📡 Expanding API Support
-Looking to extend the sample with **more AVideo API functionality**? AVideo exposes endpoints for:
-✅ **User management** (register, profile, subscriptions)
-✅ **Live streaming** (start/stop live streams, WebRTC integration)
-✅ **Monetization** (Pay-Per-View, ads, memberships)
-✅ **Analytics & Reports** (video views, user engagement)
-
-Check out the **official AVideo API documentation** for the full list of available endpoints:
-📖 **[AVideo API Wiki](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-API)**
-📖 **[Video Embed URL Parameters](https://github.com/WWBN/AVideo/wiki/Video-Embed-URL-for-AVideo)**
-
----
-
-## 🔗 Useful Links
-- 📌 **AVideo GitHub:** [https://github.com/WWBN/AVideo](https://github.com/WWBN/AVideo)
-- 📖 **Documentation:** [https://github.com/WWBN/AVideo/wiki](https://github.com/WWBN/AVideo/wiki)
-
----
-
-## 📜 License
-This project is **open-source** and follows the **MIT License**.
-
----
-
-## 🤝 Contributing
-Contributions are welcome! Feel free to submit pull requests or open issues.
-
-👨‍💻 **Developed by:** [Daniel Neto](https://github.com/DanielnetoDotCom)
-```
+Developed by [Daniel Neto](https://github.com/DanielnetoDotCom).
