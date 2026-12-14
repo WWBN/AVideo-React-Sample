@@ -214,18 +214,12 @@ export const handleReaction = async (videos_id, reactionType) => {
         return { error: true, message: "You need to be logged in to react to the video." };
     }
 
-    let apiName = "";
-
-    if (reactionType === "like") {
-        apiName = "like";
-    } else if (reactionType === "dislike") {
-        apiName = "dislike";
-    } else if (reactionType === "removelike") {
-        apiName = "removelike";
-    } else {
+    const validReactions = ["like", "dislike", "removelike"];
+    if (!validReactions.includes(reactionType)) {
         console.error("Invalid reaction type.");
         return;
     }
+    const apiName = reactionType;
 
     try {
         const response = await requestAVideoAPI(

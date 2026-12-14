@@ -21,6 +21,19 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+      # Packages that must move together (peer deps), including majors:
+      # e.g. vite 8 needs @vitejs/plugin-react-swc 4 in the same PR.
+      vite:
+        patterns:
+          - "vite"
+          - "@vitejs/*"
+          - "@tailwindcss/vite"
+      eslint:
+        patterns:
+          - "eslint"
+          - "@eslint/*"
+          - "eslint-plugin-*"
+          - "globals"
       # Routine minor/patch bumps are batched to keep PR noise low.
       production:
         dependency-type: production
